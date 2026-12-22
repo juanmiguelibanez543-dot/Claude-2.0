@@ -11,11 +11,11 @@ No libraries, just the Android platform and one custom `View` (`SkyView.java`).
 
 ## Get the app
 
-Every push to `main` builds an APK on GitHub.
+Download the latest APK from the **Releases** page (on the right side of the repo page), copy it to your phone, and open it. Android will ask you to allow installs from that app (your browser or file manager).
 
-1. Open the **Actions** tab and click the latest **Build APK** run.
-2. Download the **starlight-debug-apk** artifact (a zip containing `app-debug.apk`).
-3. Unzip it, copy the APK to your phone, and open it. Android will ask you to allow installs from that app (your browser or file manager).
+Every push to `main` also builds an APK on GitHub: open the **Actions** tab, click the latest **Build APK** run, and download the `starlight-debug-apk` artifact.
+
+To publish a new release, push a tag like `v1.1` and GitHub builds the APK and attaches it automatically.
 
 ## Build it yourself
 
