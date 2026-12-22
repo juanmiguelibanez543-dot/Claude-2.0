@@ -32,13 +32,18 @@ jobs:
           name: starlight-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
-      # Pushing a tag like v1.0 publishes a release with the APK attached.
-      - name: Publish release
+      # Creating a release for a tag like v1.0 (or just pushing the tag) attaches the APK to it.
+      - name: Attach APK to release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "Starlight-${GITHUB_REF_NAME}.apk"
-          gh release create "$GITHUB_REF_NAME" "Starlight-${GITHUB_REF_NAME}.apk" \
-            --title "Starlight ${GITHUB_REF_NAME#v}" \
-            --generate-notes
+          APK="Starlight-${GITHUB_REF_NAME}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$APK"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$APK" \
+              --title "Starlight ${GITHUB_REF_NAME#v}" \
+              --generate-notes
+          fi
