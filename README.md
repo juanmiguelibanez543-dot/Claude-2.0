@@ -29,4 +29,4 @@ The APK ends up in `app/build/outputs/apk/debug/`.
 
 ## Status
 
-Written without a phone or Android SDK on hand, so it hasn't been run yet. If the build or the app misbehaves, that's the first place to look.
+Builds successfully on GitHub Actions. Not tested on a phone yet, so if the app misbehaves once installed, that's the first place to look.
