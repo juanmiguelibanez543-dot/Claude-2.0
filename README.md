@@ -15,7 +15,7 @@ Download the latest APK from the **Releases** page (on the right side of the rep
 
 Every push to `main` also builds an APK on GitHub: open the **Actions** tab, click the latest **Build APK** run, and download the `starlight-debug-apk` artifact.
 
-To publish a new release, create a release on GitHub with a new tag like `v1.1` (or push the tag). GitHub builds the APK and attaches it automatically.
+To publish a new release, create a release on GitHub with a new tag like `v1.1`. GitHub builds the APK and attaches it automatically.
 
 ## Build it yourself
 

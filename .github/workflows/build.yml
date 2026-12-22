@@ -3,17 +3,25 @@ name: Build APK
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to attach the APK to (leave empty to only build)'
+        required: false
+        default: ''
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # lets the release step publish
+      contents: write # lets the last step add the APK to a release
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || '' }}
 
       - uses: actions/setup-java@v4
         with:
@@ -32,18 +40,14 @@ jobs:
           name: starlight-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
-      # Creating a release for a tag like v1.0 (or just pushing the tag) attaches the APK to it.
+      # Publishing a release (or running this by hand with a tag) attaches the APK to that release.
       - name: Attach APK to release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'release' || inputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
-          APK="Starlight-${GITHUB_REF_NAME}.apk"
+          APK="Starlight-${TAG}.apk"
           cp app/build/outputs/apk/debug/app-debug.apk "$APK"
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$APK" --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" "$APK" \
-              --title "Starlight ${GITHUB_REF_NAME#v}" \
-              --generate-notes
-          fi
+          gh release upload "$TAG" "$APK" --clobber
