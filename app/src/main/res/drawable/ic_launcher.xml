@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- night-sky circle -->
+    <path
+        android:fillColor="#0B1026"
+        android:pathData="M12,0 A12,12 0 1,0 12,24 A12,12 0 1,0 12,0 Z" />
+    <!-- a single bright star -->
+    <path
+        android:fillColor="#FFF2C6"
+        android:pathData="M12,4.5 L14.2,9.6 L19.6,10.1 L15.5,13.7 L16.8,19 L12,16.2 L7.2,19 L8.5,13.7 L4.4,10.1 L9.8,9.6 Z" />
+</vector>
